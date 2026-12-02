@@ -24,9 +24,8 @@ def bgra_to_rgb(frame: BGRAFrame) -> NDArray[np.uint8]:
     Returns:
         numpy array of shape (H, W, 3) in RGB format.
     """
-    # Reorder channels: B=0, G=1, R=2, A=3 -> R=2, G=1, B=0
-    rgb = frame[:, :, [2, 1, 0]]
-    return np.ascontiguousarray(rgb)
+    # Slice from red through blue, skipping alpha.
+    return np.asarray(frame)[..., 2::-1].copy()
 
 
 def bgra_to_rgb_pil(frame: BGRAFrame):
